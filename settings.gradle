@@ -1,0 +1,2 @@
+// 개인 실습 프로젝트의 독립적인 빌드 이름
+rootProject.name='supportflow'

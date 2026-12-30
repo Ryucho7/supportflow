@@ -1,0 +1,7 @@
+# 실행 파일만 이미지 빌드에 전달한다.
+*
+!build
+build/*
+!build/libs
+build/libs/*
+!build/libs/app.jar

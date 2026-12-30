@@ -1,0 +1,6 @@
+/* 문서 근거와 사용자가 입력한 질문을 시각적으로 구분한다. */
+.intro select{width:auto;font-weight:650}.answer,.hint{background:var(--soft);padding:20px;border-radius:16px;line-height:1.85}
+.hint{display:flex;align-items:center;gap:20px}.hint svg{flex:0 0 98px;width:98px}.past{width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0}.past small{display:block}.past:hover{background:var(--soft)}
+textarea{resize:vertical;font-size:20px;margin-bottom:12px}.quick button{font-size:15px;border-radius:26px}
+input::file-selector-button{font:inherit;color:var(--brand);border:none;background:var(--soft);padding:8px;border-radius:6px}
+@media(max-width:590px){.hint{display:block}.hint svg{width:70px}.intro select{margin-top:10px}form button{width:100%}}

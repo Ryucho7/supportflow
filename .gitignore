@@ -1,0 +1,17 @@
+# 실행 환경, 비밀값과 생성 산출물은 로컬에만 보관한다.
+build/
+.gradle/
+node_modules/
+dist/
+.taste-skill/
+.env*
+*.log
+*.pem
+*.key
+*.tfstate*
+__pycache__/
+.venv/
+.idea/
+.terraform/
+*.tfvars
+*.tar

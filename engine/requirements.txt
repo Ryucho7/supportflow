@@ -1,0 +1,12 @@
+# 합성 데이터 문서 추출, 내부 API, 개발용 S3 대역
+fastapi>=0.121,<1
+uvicorn>=0.38,<1
+psycopg[binary]>=3.2,<4
+pymongo>=4.11,<5
+redis>=6,<8
+boto3>=1.40,<2
+moto[server]>=5.1,<6
+pypdf>=6.5,<7
+pillow>=12.1,<13
+mcp>=1.25,<2
+opentelemetry-sdk>=1.35,<2

@@ -1,0 +1,41 @@
+# 별도 실습망, 새 컨테이너의 임시 DB. 재시작하면 실습 데이터를 초기화한다.
+name: supportflow
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_DB: lab
+      POSTGRES_PASSWORD: ${LAB_SECRET:?실습용 난수를 설정하세요}
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U lab -d lab -h 127.0.0.1"]
+      interval: 3s
+      retries: 40
+  app:
+    build: .
+    environment:
+      LAB_SECRET: ${LAB_SECRET}
+    ports: ["127.0.0.1:18410:8080"]
+    depends_on:
+      db: {condition: service_healthy}
+      engine: {condition: service_started}
+  engine:
+    build: engine
+    image: supportflow-engine:lab
+    environment:
+      LAB_SECRET: ${LAB_SECRET}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+      mongo: {condition: service_started}
+      files: {condition: service_started}
+  files:
+    image: supportflow-engine:lab
+    command: ["moto_server","-H","0.0.0.0","-p","5000"]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--save","","--appendonly","no"]
+  mongo:
+    image: mongo:8.0
+    tmpfs: [/data/db]
