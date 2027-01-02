@@ -1,4 +1,5 @@
 """전용 네트워크의 검색 서비스. 사용자 문서는 데이터로만 처리하며 명령을 실행하지 않는다."""
+from pathlib import Path as SecretPath
 import os, time, json, uuid, hashlib, asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, HTTPException
@@ -11,6 +12,13 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from retrieval import MANUAL, vector, ranked, extract, pieces
 
+
+def local_secret(name):
+    """Compose에서는 전용 파일을 읽고 기존 단독 실행만 환경 변수를 사용한다."""
+    path=SecretPath('/run/secrets') / name
+    return path.read_text(encoding='utf-8') if path.is_file() else os.environ[name]
+
+
 events=MongoClient("mongodb://mongo:27017",serverSelectionTimeoutMS=4000).support.events
 cache=redis.Redis(host="redis",socket_timeout=3)
 # 개발용 S3 대역의 내부 주소만 지정한다. 실제 클라우드 자격 증명을 읽지 않는다.
@@ -21,7 +29,7 @@ spans=InMemorySpanExporter()
 provider.add_span_processor(SimpleSpanProcessor(spans))
 tracer=provider.get_tracer("supportflow")
 def db():
-    return psycopg.connect(host="db",user="lab",dbname="lab",password=os.environ["LAB_SECRET"])
+    return psycopg.connect(host="db",user="lab",dbname="lab",password=local_secret("LAB_SECRET"))
 def add(conn,space,title,body):
     conn.execute("insert into docs values(%s,%s,%s,%s::vector) on conflict do nothing",
         (space,title,body,json.dumps(vector(title+" "+body))))
